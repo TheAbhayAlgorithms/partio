@@ -160,6 +160,7 @@ export async function duplicateSplitAsActive(
   const created = await database.transaction('rw', database.splits, database.items, async () => {
     const source = await database.splits.get(sourceSplitId);
     if (!source) throw new Error(`Source split ${sourceSplitId} not found.`);
+    const sourceItems = await database.items.where('splitId').equals(sourceSplitId).toArray();
 
     // Remove existing active split and its items if any
     const currentActive = await database.splits.where('status').equals('active').toArray();
@@ -185,7 +186,6 @@ export async function duplicateSplitAsActive(
     };
     await database.splits.add(newSplit);
 
-    const sourceItems = await database.items.where('splitId').equals(sourceSplitId).toArray();
     for (const item of sourceItems) {
       const clonedItem: SplitItem = {
         ...item,
