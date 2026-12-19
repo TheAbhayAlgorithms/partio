@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from './layout/AppLayout';
+import { HistoryPage } from '@/modules/history';
 import { PeoplePage } from '@/modules/people';
 import { ResultPage } from '@/modules/settlement';
 import { SplitPage } from '@/modules/split';
@@ -31,12 +32,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'history',
-        element: (
-          <PlaceholderPage
-            title="History"
-            description="Completed splits will appear here."
-          />
-        ),
+        element: <HistoryPage />,
       },
       {
         path: 'dashboard',
