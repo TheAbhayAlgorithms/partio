@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from './layout/AppLayout';
 import { PeoplePage } from '@/modules/people';
+import { ResultPage } from '@/modules/settlement';
 import { SplitPage } from '@/modules/split';
 import { Card } from '@/shared/ui';
 
@@ -26,12 +27,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'result',
-        element: (
-          <PlaceholderPage
-            title="Settlement Result"
-            description="Per-person breakdown and who pays whom."
-          />
-        ),
+        element: <ResultPage />,
       },
       {
         path: 'history',
