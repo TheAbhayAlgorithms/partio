@@ -28,6 +28,12 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen bg-bg text-text">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-fg"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Left Sidebar */}
       <aside
         aria-label="Primary navigation"
@@ -104,7 +110,10 @@ export function AppLayout() {
           </button>
         </header>
 
-        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 pb-24 md:px-8 md:py-6 md:pb-8">
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 pb-24 md:px-8 md:py-6 md:pb-8"
+        >
           <div className="mb-4">
             <PwaStatusBanners />
           </div>
