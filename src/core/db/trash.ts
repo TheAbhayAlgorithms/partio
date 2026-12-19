@@ -100,6 +100,7 @@ export async function purgeExpiredTrash(
 export async function listTrash(
   database: PartioDatabase = db,
 ): Promise<TrashRecord[]> {
-  await purgeExpiredTrash(Date.now(), database);
-  return database.trash.orderBy('deletedAt').reverse().toArray();
+  const now = Date.now();
+  const entries = await database.trash.orderBy('deletedAt').reverse().toArray();
+  return entries.filter((e) => e.expiresAt > now);
 }

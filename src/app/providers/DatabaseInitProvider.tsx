@@ -4,6 +4,7 @@ import {
   ensureMePerson,
   getOrCreateActiveSplit,
   getSettings,
+  purgeExpiredTrash,
   requestPersistentStorage,
   updateSettings,
 } from '@/core/db';
@@ -22,6 +23,7 @@ export function DatabaseInitProvider({ children }: { children: ReactNode }) {
       const settings = await getSettings();
       await ensureMePerson();
       await getOrCreateActiveSplit();
+      await purgeExpiredTrash();
 
       if (settings.theme && settings.theme !== useThemeStore.getState().mode) {
         setThemeMode(settings.theme);
