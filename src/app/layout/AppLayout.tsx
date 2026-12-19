@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
+import { PwaStatusBanners } from '@/modules/pwa';
 import { useThemeStore } from '@/shared/theme';
 import { ToastContainer } from '@/shared/ui';
 
@@ -104,6 +105,9 @@ export function AppLayout() {
         </header>
 
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 pb-24 md:px-8 md:py-6 md:pb-8">
+          <div className="mb-4">
+            <PwaStatusBanners />
+          </div>
           <Outlet />
         </main>
       </div>

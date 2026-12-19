@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { registerSW } from 'virtual:pwa-register';
 import {
   usePwaStore,
   type BeforeInstallPromptEvent,
@@ -30,16 +29,17 @@ export function PwaProvider({ children }: { children: ReactNode }) {
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
     window.addEventListener('appinstalled', handleAppInstalled);
 
-    let updateSW: ((reloadPage?: boolean) => Promise<void>) | undefined;
-    try {
-      updateSW = registerSW({
-        onNeedRefresh() {
-          setUpdateAvailable(true, updateSW ?? null);
-        },
+    import('virtual:pwa-register')
+      .then(({ registerSW }) => {
+        const updateSW = registerSW({
+          onNeedRefresh() {
+            setUpdateAvailable(true, updateSW);
+          },
+        });
+      })
+      .catch(() => {
+        // ignore in test/non-SW environments
       });
-    } catch {
-      // ignore in test/dev environments without SW
-    }
 
     return () => {
       window.removeEventListener('online', handleOnline);

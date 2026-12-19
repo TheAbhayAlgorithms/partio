@@ -1,3 +1,4 @@
+import { InstallAppCard } from '@/modules/pwa';
 import { AboutCard } from './AboutCard';
 import { AppearanceSettingsCard } from './AppearanceSettingsCard';
 import { BackupSection } from './BackupSection';
@@ -16,6 +17,7 @@ export function SettingsPage() {
       </div>
 
       <AppearanceSettingsCard />
+      <InstallAppCard />
       <StorageStatusCard />
       <BackupSection />
       <SnapshotsSection />
