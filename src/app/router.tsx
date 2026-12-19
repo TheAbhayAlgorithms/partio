@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from './layout/AppLayout';
+import { PeoplePage } from '@/modules/people';
 import { Card } from '@/shared/ui';
 
 function PlaceholderPage({ title, description }: { title: string; description: string }) {
@@ -56,12 +57,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'people',
-        element: (
-          <PlaceholderPage
-            title="People"
-            description="Manage friends and mark yourself."
-          />
-        ),
+        element: <PeoplePage />,
       },
       {
         path: 'settings',
