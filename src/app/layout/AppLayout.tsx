@@ -1,0 +1,137 @@
+import {
+  BarChart3,
+  Clock,
+  Moon,
+  Receipt,
+  Scale,
+  Settings,
+  Sun,
+  Users,
+} from 'lucide-react';
+import { NavLink, Outlet } from 'react-router-dom';
+import { useThemeStore } from '@/shared/theme';
+import { ToastContainer } from '@/shared/ui';
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Split', icon: Receipt, end: true },
+  { to: '/result', label: 'Result', icon: Scale, end: false },
+  { to: '/history', label: 'History', icon: Clock, end: false },
+  { to: '/dashboard', label: 'Stats', icon: BarChart3, end: false },
+  { to: '/people', label: 'People', icon: Users, end: false },
+  { to: '/settings', label: 'Settings', icon: Settings, end: false },
+] as const;
+
+export function AppLayout() {
+  const resolvedTheme = useThemeStore((s) => s.resolved);
+  const cycleMode = useThemeStore((s) => s.cycleMode);
+
+  return (
+    <div className="flex min-h-screen bg-bg text-text">
+      {/* Desktop Left Sidebar */}
+      <aside
+        aria-label="Primary navigation"
+        className="hidden w-60 shrink-0 flex-col border-r border-border bg-surface md:flex"
+      >
+        <div className="flex h-16 items-center justify-between border-b border-border px-5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent text-sm font-bold text-accent-fg">
+              P
+            </span>
+            <span className="text-lg font-bold tracking-tight text-text">
+              Partio
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={cycleMode}
+            aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-text-muted hover:bg-surface-subtle hover:text-text"
+          >
+            {resolvedTheme === 'dark' ? (
+              <Sun className="h-5 w-5" />
+            ) : (
+              <Moon className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+
+        <nav className="flex flex-1 flex-col gap-1 p-3">
+          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                [
+                  'flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
+                  isActive
+                    ? 'bg-accent-subtle text-accent'
+                    : 'text-text-muted hover:bg-surface-subtle hover:text-text',
+                ].join(' ')
+              }
+            >
+              <Icon className="h-5 w-5 shrink-0" />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Mobile Header */}
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-surface/95 px-4 backdrop-blur md:hidden">
+          <div className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-bold text-accent-fg">
+              P
+            </span>
+            <span className="text-base font-bold tracking-tight text-text">
+              Partio
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={cycleMode}
+            aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-text-muted hover:bg-surface-subtle hover:text-text"
+          >
+            {resolvedTheme === 'dark' ? (
+              <Sun className="h-5 w-5" />
+            ) : (
+              <Moon className="h-5 w-5" />
+            )}
+          </button>
+        </header>
+
+        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 pb-24 md:px-8 md:py-6 md:pb-8">
+          <Outlet />
+        </main>
+      </div>
+
+      {/* Mobile Bottom Tab Bar */}
+      <nav
+        aria-label="Bottom navigation"
+        className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-6 border-t border-border bg-surface/95 backdrop-blur md:hidden"
+      >
+        {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              [
+                'flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-medium transition-colors',
+                isActive ? 'text-accent' : 'text-text-muted hover:text-text',
+              ].join(' ')
+            }
+          >
+            <Icon className="h-5 w-5" />
+            <span className="truncate">{label}</span>
+          </NavLink>
+        ))}
+      </nav>
+
+      <ToastContainer />
+    </div>
+  );
+}
