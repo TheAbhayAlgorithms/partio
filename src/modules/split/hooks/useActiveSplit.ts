@@ -97,20 +97,24 @@ export function useActiveSplit() {
     me,
     calculation,
     isLoading: activeSplit === undefined || people === undefined,
-    updateTitle: (title: string) =>
-      activeSplit ? updateSplit(activeSplit.id, { title }) : Promise.resolve(),
-    updateDeclaredTotal: (declaredTotal: number | null) =>
-      activeSplit ? updateSplit(activeSplit.id, { declaredTotal }) : Promise.resolve(),
-    addParticipant: (personId: string) =>
-      activeSplit ? addParticipantToSplit(activeSplit.id, personId) : Promise.resolve(),
+    updateTitle: async (title: string) => {
+      if (activeSplit) await updateSplit(activeSplit.id, { title });
+    },
+    updateDeclaredTotal: async (declaredTotal: number | null) => {
+      if (activeSplit) await updateSplit(activeSplit.id, { declaredTotal });
+    },
+    addParticipant: async (personId: string) => {
+      if (activeSplit) await addParticipantToSplit(activeSplit.id, personId);
+    },
     createAndAddParticipant: async (name: string) => {
       if (!activeSplit) return;
       const created = await addPerson({ name });
       await addParticipantToSplit(activeSplit.id, created.id);
       return created;
     },
-    removeParticipant: (personId: string) =>
-      activeSplit ? removeParticipantFromSplit(activeSplit.id, personId) : Promise.resolve(),
+    removeParticipant: async (personId: string) => {
+      if (activeSplit) await removeParticipantFromSplit(activeSplit.id, personId);
+    },
     addItem: (input: {
       name: string;
       amount: number;
@@ -124,7 +128,8 @@ export function useActiveSplit() {
     },
     updateItem,
     deleteItem,
-    setPayers: (payers: PayerEntry[]) =>
-      activeSplit ? setSplitPayers(activeSplit.id, payers) : Promise.resolve(),
+    setPayers: async (payers: PayerEntry[]) => {
+      if (activeSplit) await setSplitPayers(activeSplit.id, payers);
+    },
   };
 }

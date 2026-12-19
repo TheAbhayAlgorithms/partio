@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { clearDraft, getDraft, setDraft } from '@/core/db';
 
 /**
@@ -9,6 +9,7 @@ export function useDraftState<T extends Record<string, unknown>>(
   draftKey: string,
   initialValue: T,
 ) {
+  const initialRef = useRef(initialValue);
   const [value, setValue] = useState<T>(initialValue);
   const [loaded, setLoaded] = useState(false);
 
@@ -17,14 +18,13 @@ export function useDraftState<T extends Record<string, unknown>>(
     getDraft<T>(draftKey).then((saved) => {
       if (!active) return;
       if (saved) {
-        setValue({ ...initialValue, ...saved });
+        setValue({ ...initialRef.current, ...saved });
       }
       setLoaded(true);
     });
     return () => {
       active = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draftKey]);
 
   const updateDraft = useCallback(
@@ -40,9 +40,8 @@ export function useDraftState<T extends Record<string, unknown>>(
   );
 
   const resetDraft = useCallback(async () => {
-    setValue(initialValue);
+    setValue(initialRef.current);
     await clearDraft(draftKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draftKey]);
 
   return { value, loaded, updateDraft, resetDraft };
