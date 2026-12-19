@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from './layout/AppLayout';
 import { PeoplePage } from '@/modules/people';
+import { SplitPage } from '@/modules/split';
 import { Card } from '@/shared/ui';
 
 function PlaceholderPage({ title, description }: { title: string; description: string }) {
@@ -21,12 +22,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: (
-          <PlaceholderPage
-            title="Current Split"
-            description="Active split workspace will appear here."
-          />
-        ),
+        element: <SplitPage />,
       },
       {
         path: 'result',
