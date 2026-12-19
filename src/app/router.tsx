@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from './layout/AppLayout';
+import { DashboardPage } from '@/modules/dashboard';
 import { HistoryPage } from '@/modules/history';
 import { PeoplePage } from '@/modules/people';
 import { ResultPage } from '@/modules/settlement';
@@ -36,12 +37,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'dashboard',
-        element: (
-          <PlaceholderPage
-            title="Dashboard"
-            description="Spending charts and totals will appear here."
-          />
-        ),
+        element: <DashboardPage />,
       },
       {
         path: 'people',
