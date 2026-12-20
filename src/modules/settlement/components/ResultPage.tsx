@@ -80,10 +80,10 @@ export function ResultPage() {
         />
       ) : (
         <>
-          <Card className="flex flex-wrap items-center justify-between gap-4">
+          <Card className="flex flex-wrap items-center justify-between gap-4 border-transparent bg-contrast-card text-contrast-fg">
             <div>
-              <p className="text-xs font-medium text-text-muted">Split Total</p>
-              <p className="text-2xl font-bold tabular-nums text-text">
+              <p className="text-xs font-medium text-contrast-muted">Split Total</p>
+              <p className="text-3xl font-bold tracking-tight tabular-nums text-contrast-fg">
                 {formatCurrency(
                   effectiveTotal,
                   settings.currencyCode,

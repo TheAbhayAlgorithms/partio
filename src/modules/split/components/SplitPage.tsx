@@ -98,7 +98,7 @@ export function SplitPage() {
       <div
         role="tablist"
         aria-label="Expense item categories"
-        className="grid grid-cols-3 gap-1.5 rounded-2xl border border-border bg-surface p-1.5"
+        className="grid grid-cols-3 gap-1.5 rounded-full border border-border bg-surface p-1.5 shadow-sm"
       >
         {tabs.map((tab) => {
           const selected = activeTab === tab.id;
@@ -110,9 +110,9 @@ export function SplitPage() {
               aria-selected={selected}
               onClick={() => setActiveTab(tab.id)}
               className={[
-                'min-h-[44px] rounded-xl px-3 py-2 text-sm font-medium transition-colors',
+                'min-h-[44px] rounded-full px-3 py-2 text-sm font-medium transition-colors',
                 selected
-                  ? 'bg-accent text-accent-fg shadow-sm'
+                  ? 'bg-contrast-card text-contrast-fg shadow-sm'
                   : 'text-text-muted hover:bg-surface-subtle hover:text-text',
               ].join(' ')}
             >

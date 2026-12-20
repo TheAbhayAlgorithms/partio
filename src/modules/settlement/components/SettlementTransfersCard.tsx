@@ -39,7 +39,7 @@ export function SettlementTransfersCard({
             return (
               <li
                 key={`${t.fromPersonId}-${t.toPersonId}-${idx}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface-subtle px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-pastel-mint px-4 py-3"
               >
                 <div className="flex items-center gap-2 text-sm text-text">
                   {from && <PersonAvatar person={from} size="sm" />}

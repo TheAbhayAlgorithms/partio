@@ -62,7 +62,7 @@ export function AppLayout() {
           </button>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-1 p-3">
+        <nav className="flex flex-1 flex-col gap-1.5 p-3">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -70,9 +70,9 @@ export function AppLayout() {
               end={end}
               className={({ isActive }) =>
                 [
-                  'flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
+                  'flex min-h-[44px] items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-accent-subtle text-accent'
+                    ? 'bg-contrast-card text-contrast-fg shadow-sm'
                     : 'text-text-muted hover:bg-surface-subtle hover:text-text',
                 ].join(' ')
               }
@@ -121,10 +121,10 @@ export function AppLayout() {
         </main>
       </div>
 
-      {/* Mobile Bottom Tab Bar */}
+      {/* Floating Pill Bottom Tab Bar (Mobile) */}
       <nav
         aria-label="Bottom navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-6 border-t border-border bg-surface/95 backdrop-blur md:hidden"
+        className="fixed bottom-3 left-3 right-3 z-30 grid grid-cols-6 rounded-full bg-contrast-card px-2 py-1.5 shadow-xl md:hidden"
       >
         {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
           <NavLink
@@ -133,12 +133,14 @@ export function AppLayout() {
             end={end}
             className={({ isActive }) =>
               [
-                'flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-medium transition-colors',
-                isActive ? 'text-accent' : 'text-text-muted hover:text-text',
+                'flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 text-[10px] font-medium transition-all',
+                isActive
+                  ? 'bg-surface text-text shadow-sm'
+                  : 'text-contrast-muted hover:text-contrast-fg',
               ].join(' ')
             }
           >
-            <Icon className="h-5 w-5" />
+            <Icon className="h-4 w-4" />
             <span className="truncate">{label}</span>
           </NavLink>
         ))}
