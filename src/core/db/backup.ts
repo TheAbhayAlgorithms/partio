@@ -161,3 +161,31 @@ export async function importBackup(
 
   return validation.preview;
 }
+
+/**
+ * Clear all splits, items, trash, and drafts after saving a recovery snapshot.
+ */
+export async function clearAllTransactions(
+  database: PartioDatabase = db,
+): Promise<void> {
+  await createSnapshot('manual', database);
+
+  await database.transaction(
+    'rw',
+    database.splits,
+    database.items,
+    database.trash,
+    database.drafts,
+    async () => {
+      await database.splits.clear();
+      await database.items.clear();
+      await database.trash.clear();
+      await database.drafts.clear();
+    },
+  );
+
+  notifyDbChange('splits');
+  notifyDbChange('items');
+  notifyDbChange('trash');
+  notifyDbChange('drafts');
+}

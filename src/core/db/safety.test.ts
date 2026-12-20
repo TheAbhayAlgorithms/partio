@@ -4,6 +4,7 @@ import { generateId } from '@/shared/utils';
 import {
   addItem,
   addPerson,
+  clearAllTransactions,
   completeActiveSplit,
   createSnapshot,
   exportBackup,
@@ -193,5 +194,25 @@ describe('core/db data safety', () => {
     expect(people).toHaveLength(1);
     expect(people[0].name).toBe('Migrated User');
     await v2.delete();
+  });
+
+  it('clears all transactions while keeping people and saving a snapshot', async () => {
+    const active = await getOrCreateActiveSplit(testDb);
+    await addItem(
+      {
+        splitId: active.id,
+        name: 'Coffee',
+        amount: 10000,
+        type: 'common',
+        sharedWithIds: active.participantIds,
+      },
+      testDb,
+    );
+    await clearAllTransactions(testDb);
+
+    expect(await testDb.splits.count()).toBe(0);
+    expect(await testDb.items.count()).toBe(0);
+    expect(await listPeople(testDb)).toHaveLength(1);
+    expect((await listSnapshots(testDb)).length).toBeGreaterThanOrEqual(1);
   });
 });

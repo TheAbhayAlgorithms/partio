@@ -1,13 +1,15 @@
 import { useRef, useState } from 'react';
-import { Download, Upload } from 'lucide-react';
+import { Download, Trash2, Upload } from 'lucide-react';
 import {
+  clearAllTransactions,
   exportBackup,
+  getOrCreateActiveSplit,
   importBackup,
   validateBackupPayload,
 } from '@/core/db';
 import type { BackupPayload, BackupPreview } from '@/core/db';
 import { useSettings } from '@/shared/hooks';
-import { Button, Card, Modal, useToastStore } from '@/shared/ui';
+import { Button, Card, ConfirmDialog, Modal, useToastStore } from '@/shared/ui';
 import { formatShortDate } from '@/shared/utils';
 
 export function BackupSection() {
@@ -19,6 +21,7 @@ export function BackupSection() {
   const [pendingPayload, setPendingPayload] = useState<BackupPayload | null>(null);
   const [pendingPreview, setPendingPreview] = useState<BackupPreview | null>(null);
   const [importing, setImporting] = useState(false);
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false);
 
   const handleExport = async () => {
     const payload = await exportBackup();
@@ -98,6 +101,13 @@ export function BackupSection() {
           <Upload className="h-4 w-4" />
           Import Backup
         </Button>
+        <Button
+          variant="danger"
+          onClick={() => setConfirmClearOpen(true)}
+        >
+          <Trash2 className="h-4 w-4" />
+          Clear all transactions
+        </Button>
         <input
           ref={fileInputRef}
           type="file"
@@ -163,6 +173,21 @@ export function BackupSection() {
           </div>
         )}
       </Modal>
+
+      <ConfirmDialog
+        open={confirmClearOpen}
+        onClose={() => setConfirmClearOpen(false)}
+        onConfirm={async () => {
+          await clearAllTransactions();
+          await getOrCreateActiveSplit();
+          showToast('All transactions cleared (snapshot saved in Settings)', {
+            variant: 'info',
+          });
+        }}
+        title="Clear all transactions?"
+        message="This removes the current split, all history, and Trash. Your saved people and settings are kept, and a recovery snapshot is saved automatically."
+        confirmLabel="Clear all"
+      />
     </Card>
   );
 }
